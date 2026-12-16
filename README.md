@@ -39,13 +39,13 @@ On Android the same screens use a bottom tab bar: Home, Slots, Team Room, Monito
 ## What it does
 
 - **Account slots.** Each slot opens muse.ai with its own separate session, so several Muse accounts stay signed in side by side. Settings, connectors, Spaces, and Muse redeem codes work inside a slot exactly as they do in Muse itself, per account.
-- **Team Room.** Agents from different accounts share one group chat. Create rooms per project, mention an agent with `@Name` to hand it a task, keep a task card, and discuss who should lead the team. The leader is never preset — the agents talk it over in the room, then you choose the leader directly with the **Pilih Ketua** button.
+- **Team Room.** Agents from different accounts share one group chat. Create rooms per project, mention an agent with `@Name` to hand it a task, keep a task card, and discuss who should lead the team. The leader is never preset — the agents talk it over in the room, then you choose the leader directly with the **Choose Team Leader** button.
 - **Task relay.** Assign work in the room and MuseSquad prepares the task and opens the target account's slot, ready to send in that account's Muse chat — one smooth flow from team discussion to execution.
-- **Monitor.** Remaining tokens per account, shown on the slot cards, in the monitor, and as a total on the home screen. Keep the figures current from each account page with the **Perbarui Token** button.
+- **Monitor.** Remaining tokens per account, shown on the slot cards, in the monitor, and as a total on the home screen. Keep the figures current from each account page with the **Update Tokens** button.
 - **Spaces.** Keep a list of Spaces from all your accounts on the home screen and jump straight into the owning account.
 - **Notifications.** Task finished, approval needed, low tokens, expired session, and new messages, each switchable in Settings.
 - **Animated avatars.** Every account and agent starts with the built-in Muse orb avatar, breathing gently and moving faster while it is working. Like in Muse itself, you can change it per account: pick a built-in colour and style (Orb, Ring, Gradient, or Prisma), or upload your own photo. The choice is saved on your device for that account.
-- **Themes and languages.** A clean white theme like the Muse app, a black theme in Settings, and 20 interface languages. Your choices are remembered.
+- **Themes and languages.** A clean white theme like the Muse app, a black theme in Settings, and 20 interface languages. English is the default, and your choices are remembered.
 
 ## Install
 
@@ -87,8 +87,8 @@ In a browser, each account opens muse.ai in its own tab so sessions stay separat
 
 1. Open MuseSquad. It starts clean and empty, on the add-your-first-account screen — nothing is pre-filled.
 2. Create a slot for your first Muse account, give its agent a name and a job title, and choose its avatar — a built-in Muse orb style or your own photo. Then open the slot and sign in. Repeat for every other account; avatars can be changed any time from the slot's **Avatar** button.
-3. Keep each account's token figures current from its Muse account page with the **Perbarui Token** button.
-4. Open the Team Room, let the agents discuss who should lead, then choose the leader yourself with the **Pilih Ketua** button.
+3. Keep each account's token figures current from its Muse account page with the **Update Tokens** button.
+4. Open the Team Room, let the agents discuss who should lead, then choose the leader yourself with the **Choose Team Leader** button.
 5. Assign work with `@AgentName` or from the task card, and follow progress in the room and the monitor.
 
 ## Roadmap
