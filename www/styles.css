@@ -469,3 +469,57 @@ img,svg,video,canvas{max-width:100%}
  #topbar{gap:7px}
  .mobile-brand{gap:0}
 }
+
+/* ============================================================
+   Ruang Tim viewport lock: the room itself never scrolls or
+   shifts. Only the message area scrolls, vertically.
+   ============================================================ */
+body[data-view="room"] #view{display:flex;flex-direction:column;overflow:hidden;padding-bottom:18px}
+body[data-view="room"] .page-head{flex:none;margin:16px 0 14px;flex-wrap:nowrap;min-width:0}
+body[data-view="room"] .page-head>div{min-width:0}
+body[data-view="room"] .page-head h1,body[data-view="room"] .page-head p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view="room"] .page-head .btn{flex:none;white-space:nowrap}
+body[data-view="room"] .room-layout{flex:1 1 auto;min-height:0;min-width:0;width:100%;align-items:stretch}
+body[data-view="room"] .room-list{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+body[data-view="room"] .room-item{width:100%;min-width:0;max-width:100%}
+body[data-view="room"] .room-item>span:last-child{min-width:0;overflow:hidden}
+body[data-view="room"] .room-item strong,body[data-view="room"] .room-item small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view="room"] .chat-card{height:auto;min-height:0;min-width:0;width:100%;max-width:100%}
+body[data-view="room"] .chat-head{flex:none;flex-wrap:nowrap;min-width:0;overflow:hidden}
+body[data-view="room"] .chat-head>div:nth-child(2){min-width:0;overflow:hidden}
+body[data-view="room"] .chat-head strong,body[data-view="room"] .chat-head .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view="room"] .chat-head .spacer{flex:1 1 auto;min-width:0}
+body[data-view="room"] .chat-head .btn,body[data-view="room"] .chat-head .icon-btn{flex:none;white-space:nowrap}
+body[data-view="room"] #chatBody{flex:1 1 auto;min-height:0;min-width:0;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+body[data-view="room"] #chatBody>*{max-width:100%;min-width:0}
+body[data-view="room"] .msg,body[data-view="room"] .taskcard,body[data-view="room"] .sys{min-width:0;overflow-wrap:anywhere}
+body[data-view="room"] .msg .bubble{min-width:0;overflow-wrap:anywhere}
+body[data-view="room"] .task-item{min-width:0}
+body[data-view="room"] .task-item span,body[data-view="room"] .task-item small{min-width:0;overflow-wrap:anywhere}
+body[data-view="room"] .typing{flex:none;width:100%;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-view="room"] .composer{flex:none;width:100%;min-width:0}
+body[data-view="room"] .composer-box{width:100%;min-width:0}
+body[data-view="room"] .composer-box textarea{min-width:0;width:100%}
+/* member panel can never widen the shell */
+#rightPanel{min-width:0;overflow-x:hidden}
+#rightPanel .member{min-width:0}
+#rightPanel .member>div{min-width:0;overflow:hidden}
+#rightPanel .member strong,#rightPanel .member small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px){
+ body[data-view="room"] #view{padding:0 12px 12px}
+ body[data-view="room"] .page-head{margin:10px 0 10px;gap:10px}
+ body[data-view="room"] .page-head h1{font-size:22px}
+ body[data-view="room"] .room-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px}
+ body[data-view="room"] .room-list{flex-direction:row;flex-wrap:nowrap;overflow:hidden;width:100%;max-width:100%;padding:0}
+ body[data-view="room"] .room-item{flex:1 1 0;width:auto;min-width:0}
+ body[data-view="room"] .chat-card{height:auto;min-height:0;border-radius:22px}
+ body[data-view="room"] .chat-head{gap:7px;padding:10px 11px}
+ body[data-view="room"] .chat-head .btn.small{padding:7px 10px}
+ body[data-view="room"] #chatBody{padding:16px 12px}
+ body[data-view="room"] .composer{padding:8px 10px 10px}
+}
+@media(max-width:520px){
+ body[data-view="room"] .chat-head .btn.small{font-size:0;gap:0;padding:8px 10px}
+ body[data-view="room"] .chat-head .btn.small svg{width:17px;height:17px}
+ body[data-view="room"] .page-head .btn{padding:9px 13px}
+}

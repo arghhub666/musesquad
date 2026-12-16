@@ -99,7 +99,7 @@ function renderRight(){
   const members=room?room.members.map(slotById).filter(Boolean):[];
   $("#rightPanel").innerHTML=`
    <h3>Ruang Tim</h3><p class="sub">${members.length} anggota • ${members.filter(s=>s.status==="active").length} online</p>
-   ${members.map(s=>`<div class="member">${orb(s,36)}<div><strong>${esc(s.agentName)} ${room.leaderId===s.id?'<span class="crown">${ICO.crown} Ketua Tim</span>':""}</strong><small>${esc(s.role)} • ${s.working?"Sedang bekerja":"Online"}</small></div></div>`).join("")||'<p class="sub">Belum ada anggota.</p>'}
+   ${members.map(s=>`<div class="member">${orb(s,36)}<div><strong>${esc(s.agentName)} ${room.leaderId===s.id?`<span class="crown">${ICO.crown} Ketua Tim</span>`:""}</strong><small>${esc(s.role)} • ${s.working?"Sedang bekerja":"Online"}</small></div></div>`).join("")||'<p class="sub">Belum ada anggota.</p>'}
    <div class="section"><h3>Sisa Token per Akun</h3><p class="sub">Diperbarui manual dari halaman akun Muse.</p>
    ${state.slots.map(s=>`<div style="margin:12px 0"><div class="token-row"><span><b>${esc(s.name)}</b></span><span>${pct(s)}%</span></div>${tokenBar(s)}</div>`).join("")||'<p class="sub">Belum ada akun.</p>'}</div>`;
 }
@@ -149,7 +149,7 @@ function viewHome(){
   ${last?`<div class="section"><div class="section-head"><h2>Terakhir Dibuka</h2><button onclick="go('slot')">Lihat Semua</button></div>
     <div class="card slot-card"><div class="slot-top">${orb(last,52)}<div style="flex:1"><strong>${esc(last.name)}</strong><small>${esc(last.agentName)} • ${esc(last.role)}</small></div>${statusPill(last)}<button class="btn primary" onclick="openSlot('${last.id}')">Lanjutkan →</button></div>${tokenBar(last)}</div></div>`:""}
   <div class="section"><div class="section-head"><h2>Agent Sedang Bekerja</h2><span class="pill">${working.length} aktif</span><button onclick="go('room')">Ruang Tim</button></div>
-    ${state.slots.length?`<div class="card">${state.slots.map(s=>`<div class="agent-row">${orb(s,46)}<div class="grow"><strong>${esc(s.agentName)} ${isLeader(s.id)?'<span class="crown">${ICO.crown}</span>':""}</strong><small>${esc(s.role)} • ${esc(s.name)}</small><div class="task">${esc(s.task||"")}</div></div>${s.working?'<span class="pill">Bekerja</span>':statusPill(s)}<button class="btn small ghost" onclick="chatAgent('${s.id}')">Chat</button></div>`).join("")}</div>`:emptyBox("Belum ada agent","Tambahkan slot akun Muse pertamamu, lalu beri nama agent dan jabatannya.",`<button class="btn primary" onclick="addSlot()">+ Tambah Akun Muse</button>`)}</div>
+    ${state.slots.length?`<div class="card">${state.slots.map(s=>`<div class="agent-row">${orb(s,46)}<div class="grow"><strong>${esc(s.agentName)} ${isLeader(s.id)?`<span class="crown">${ICO.crown}</span>`:""}</strong><small>${esc(s.role)} • ${esc(s.name)}</small><div class="task">${esc(s.task||"")}</div></div>${s.working?'<span class="pill">Bekerja</span>':statusPill(s)}<button class="btn small ghost" onclick="chatAgent('${s.id}')">Chat</button></div>`).join("")}</div>`:emptyBox("Belum ada agent","Tambahkan slot akun Muse pertamamu, lalu beri nama agent dan jabatannya.",`<button class="btn primary" onclick="addSlot()">+ Tambah Akun Muse</button>`)}</div>
   <div class="section"><div class="section-head"><h2>Spaces dari Semua Akun</h2><button onclick="addSpace()">+ Tambah Space</button></div>
     <div class="grid c2">${state.spaces.map(sp=>{const s=slotById(sp.slotId);return `<div class="card space-card"><div class="space-ico" style="background:linear-gradient(135deg,${ORBS[(s?.orb||0)%8][0]},${ORBS[(s?.orb||0)%8][1]})">${esc(sp.name[0]||"S")}</div><div style="flex:1"><strong>${esc(sp.name)}</strong><div class="sub">Milik ${esc(s?.name||"akun terhapus")} — buka dari dalam slot akunnya</div></div><button class="btn small ghost" onclick="openSlot('${sp.slotId}')">Buka</button></div>`}).join("")||emptyBox("Belum ada Space","Catat Space dari akun-akunmu di sini, lalu buka langsung ke slot pemiliknya.",state.slots.length?`<button class="btn ghost" onclick="addSpace()">+ Tambah Space</button>`:"")}</div></div>`;
 }
@@ -207,7 +207,7 @@ function msgHtml(room,m){
   if(m.type==="sys")return `<div class="sys">${esc(m.text)}</div>`;
   const s=m.slotId?slotById(m.slotId):null;
   return `<div class="msg ${m.me?"me":""}">${s?orb(s,38):`<div class="owner-ava" style="width:38px;height:38px">A</div>`}
-   <div class="bubble"><span class="who">${m.me?"Kamu":esc(s?.agentName||"Agent")}</span> <span class="role">${m.me?"Pemilik":esc(s?.role||"")}${room.leaderId===m.slotId?' <span class="crown">${ICO.crown} Ketua Tim</span>':""}</span><span class="time">${esc(m.time||"")}</span>
+   <div class="bubble"><span class="who">${m.me?"Kamu":esc(s?.agentName||"Agent")}</span> <span class="role">${m.me?"Pemilik":esc(s?.role||"")}${room.leaderId===m.slotId?` <span class="crown">${ICO.crown} Ketua Tim</span>`:""}</span><span class="time">${esc(m.time||"")}</span>
    <p>${esc(m.text)}</p>${m.relay?`<p style="font-size:11px;opacity:.75">↪ ${esc(m.relay)}</p>`:""}</div></div>`;
 }
 function taskHtml(room){
