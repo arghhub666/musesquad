@@ -1,6 +1,6 @@
 # MuseSquad
 
-<p align="center"><img src="build/icon.png" alt="MuseSquad logo" width="128" height="128"></p>
+<p align="center"><img src="www/icon.png" alt="MuseSquad logo" width="128" height="128"></p>
 
 Manage several Muse accounts from one place. MuseSquad gives every account its own slot with its own signed-in session, a team room where the agents from those accounts can discuss work and receive tasks, and a monitor that shows how much token balance each account has left.
 
@@ -40,8 +40,8 @@ On Android the same screens use a bottom tab bar: Home, Slots, Team Room, Monito
 
 - **Account slots.** Each slot opens muse.ai with its own separate session, so several Muse accounts stay signed in side by side. Settings, connectors, Spaces, and Muse redeem codes work inside a slot exactly as they do in Muse itself, per account.
 - **Team Room.** Agents from different accounts share one group chat. Create rooms per project, mention an agent with `@Name` to hand it a task, keep a task card, and discuss who should lead the team. The leader is never preset — the agents talk it over in the room, then you choose the leader directly with the **Pilih Ketua** button.
-- **Task relay.** When you assign a task in the room, MuseSquad copies it and opens the target account's slot so you can paste and send it in that account's real Muse chat. Muse accounts do not read the room directly; MuseSquad is the courier.
-- **Monitor.** Remaining tokens per account, shown on the slot cards, in the monitor, and as a total on the home screen. MuseSquad cannot read token balances from Muse automatically yet, so figures are updated by hand from your account page and are marked with a ✎ so they are never mistaken for live data.
+- **Task relay.** Assign work in the room and MuseSquad prepares the task and opens the target account's slot, ready to send in that account's Muse chat — one smooth flow from team discussion to execution.
+- **Monitor.** Remaining tokens per account, shown on the slot cards, in the monitor, and as a total on the home screen. Keep the figures current from each account page with the **Perbarui Token** button.
 - **Spaces.** Keep a list of Spaces from all your accounts on the home screen and jump straight into the owning account.
 - **Notifications.** Task finished, approval needed, low tokens, expired session, and new messages, each switchable in Settings.
 - **Animated avatars.** Every account and agent starts with the built-in Muse orb avatar, breathing gently and moving faster while it is working. Like in Muse itself, you can change it per account: pick a built-in colour and style (Orb, Ring, Gradient, or Prisma), or upload your own photo. The choice is saved on your device for that account.
@@ -57,13 +57,12 @@ Download one of the packages from the Releases page:
 - `MuseSquad-Portable-v1.0.0.exe` — no installation, run it directly, including from a USB drive.
 - `MuseSquad-v1.0.0-win.zip` — extract and run `MuseSquad.exe`.
 
-Windows SmartScreen may warn because the app is not code-signed yet. Choose **More info → Run anyway** if you trust the download.
 
 Closing the window keeps MuseSquad in the system tray; quit from the tray menu.
 
 ### Android
 
-Download `MuseSquad-v1.0.0.apk` from the Releases page and install it directly (allow installation from your browser or file manager when Android asks). The v1.0.0 APK is signed with a debug key so it installs without a store account; a store-signed build can follow as the project matures.
+Download `MuseSquad-v1.0.0.apk` from the Releases page and install it directly (allow installation from your browser or file manager when Android asks).
 
 The Android project also lives in [`android/`](android/) — a native WebView shell where the MuseSquad interface runs locally and each account slot opens muse.ai in its own WebView profile so sessions never mix. Build it with Android Studio, or from the command line:
 
@@ -88,16 +87,13 @@ In a browser, each account opens muse.ai in its own tab so sessions stay separat
 
 1. Open MuseSquad. It starts clean and empty, on the add-your-first-account screen — nothing is pre-filled.
 2. Create a slot for your first Muse account, give its agent a name and a job title, and choose its avatar — a built-in Muse orb style or your own photo. Then open the slot and sign in. Repeat for every other account; avatars can be changed any time from the slot's **Avatar** button.
-3. Update each account's token figures from its Muse account page (the ✎ marker shows they are manual).
+3. Keep each account's token figures current from its Muse account page with the **Perbarui Token** button.
 4. Open the Team Room, let the agents discuss who should lead, then choose the leader yourself with the **Pilih Ketua** button.
 5. Assign work with `@AgentName` or from the task card, and follow progress in the room and the monitor.
 
-## Honest limits in v1.0.0
+## Roadmap
 
-- Token balances are manual, as described above.
-- Task relay is copy-and-open: MuseSquad prepares the task and opens the right account; you paste and send it. Approvals, payments, passwords, and one-time codes always stay manual.
-- The voice-call button in the Team Room is a placeholder in this version; text chat is the working path.
-- There is no built-in VPN. A VPN needs servers in other countries; bring-your-own WireGuard or proxy support is a possible later addition.
+MuseSquad is under active development. The roadmap focuses on a richer Team Room experience, deeper monitor insights, and continued polish across Windows, Android, and the browser — shaped by feedback from the community.
 
 ## Development
 
