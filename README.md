@@ -8,7 +8,7 @@ Manage several Muse accounts from one place. MuseSquad gives every account its o
 
 There is no separate MuseSquad account to create — you sign in to your own Muse accounts inside their slots, and your passwords are never stored by the app.
 
-![MuseSquad first run on Windows](docs/screenshots/windows-selamat-datang.png)
+![MuseSquad first run on Windows](docs/screenshots/windows-welcome.png)
 
 ## Screenshots
 
@@ -16,25 +16,25 @@ MuseSquad opens with a short loading screen carrying the MuseSquad logo, in your
 
 | Loading | First run |
 | --- | --- |
-| ![Loading](docs/screenshots/windows-loading.png) | ![First run](docs/screenshots/windows-selamat-datang.png) |
+| ![Loading](docs/screenshots/windows-loading.png) | ![First run](docs/screenshots/windows-welcome.png) |
 
 MuseSquad starts clean and empty. The first screen asks for your first Muse account; Home, Slots, Team Room, and Monitor show their empty states until you add accounts of your own.
 
 | First run — add your first account | Home (empty) |
 | --- | --- |
-| ![First run](docs/screenshots/windows-selamat-datang.png) | ![Home](docs/screenshots/windows-beranda.png) |
+| ![First run](docs/screenshots/windows-welcome.png) | ![Home](docs/screenshots/windows-home.png) |
 | **Account slots (empty)** | **Team Room (empty)** |
-| ![Slots](docs/screenshots/windows-slot.png) | ![Team Room](docs/screenshots/windows-ruang-tim.png) |
+| ![Slots](docs/screenshots/windows-slot.png) | ![Team Room](docs/screenshots/windows-team-room.png) |
 | **Monitor (empty)** | **Settings (light)** |
-| ![Monitor](docs/screenshots/windows-monitor.png) | ![Settings light](docs/screenshots/windows-pengaturan-putih.png) |
+| ![Monitor](docs/screenshots/windows-monitor.png) | ![Settings light](docs/screenshots/windows-settings-light.png) |
 | **Settings (dark)** | **Home (dark, empty)** |
-| ![Settings dark](docs/screenshots/windows-pengaturan-hitam.png) | ![Home dark](docs/screenshots/windows-beranda-hitam.png) |
+| ![Settings dark](docs/screenshots/windows-settings-dark.png) | ![Home dark](docs/screenshots/windows-home-dark.png) |
 
 On Android the same screens use a bottom tab bar: Home, Slots, Team Room, Monitor.
 
 | Android first run | Android home (empty) | Android Team Room (empty) |
 | --- | --- | --- |
-| ![Android first run](docs/screenshots/android-selamat-datang.png) | ![Android home](docs/screenshots/android-beranda.png) | ![Android Team Room](docs/screenshots/android-ruang-tim.png) |
+| ![Android first run](docs/screenshots/android-welcome.png) | ![Android home](docs/screenshots/android-home.png) | ![Android Team Room](docs/screenshots/android-team-room.png) |
 
 ## What it does
 
