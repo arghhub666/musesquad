@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuseSquad — Multi Akun Muse</title>
+<link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>try{var s=JSON.parse((localStorage.getItem("musesquad-v1")||localStorage.getItem("musedeck-v1")));if(s&&s.settings&&s.settings.theme)document.documentElement.dataset.theme=s.settings.theme}catch(e){}</script>
+</head>
+<body>
+<div id="splash" role="status" aria-label="MuseSquad">
+  <img class="splash-logo" src="icon.png" alt="MuseSquad" width="112" height="112">
+  <strong class="splash-name">MuseSquad</strong>
+  <span class="splash-tag" id="splashTag">ALL YOUR MUSES, ONE SQUAD</span>
+  <div class="splash-bar"><i></i></div>
+  <span class="splash-status" id="splashStatus">Bringing your team together</span>
+  <small class="splash-ver">v1.0.0 • © ARGH</small>
+</div>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><img class="brand-logo" src="icon.png" alt="Logo MuseSquad" width="42" height="42"><div><strong>MuseSquad</strong><small data-i18n="tagline">Multi Akun Muse</small></div><span class="ver">v1.0.0</span></div>
+    <nav id="sideNav"></nav>
+    <div class="side-card">
+      <small data-i18n="todayUse">Pemakaian Hari Ini</small>
+      <strong id="sideToday">—</strong>
+      <div class="bar"><i id="sideTodayBar"></i></div>
+      <small id="sideTodayNote"></small>
+    </div>
+    <div class="side-foot"><span>© ARGH</span><span>v1.0.0</span></div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <div class="mobile-brand"><img src="icon.png" alt="Logo MuseSquad" width="36" height="36"><strong>MuseSquad</strong></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" data-i18n-ph="searchPh" placeholder="Cari akun, ruang, atau agent..."><kbd>Ctrl K</kbd></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><em id="notifBadge" hidden></em></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"/></svg></button>
+        <div class="owner"><div class="owner-ava">A</div><div><strong>ARGH</strong><small data-i18n="owner">Pemilik</small></div></div>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+
+  <aside id="rightPanel"></aside>
+  <nav id="bottomNav"></nav>
+</div>
+
+<div id="slotOverlay" hidden>
+  <div class="slot-head">
+    <button class="btn ghost" id="slotBack">← <span data-i18n="back">Kembali</span></button>
+    <div class="slot-title"><div id="slotOrb"></div><div><strong id="slotName"></strong><small id="slotSub"></small></div></div>
+    <div class="slot-tools">
+      <button class="btn ghost" id="slotReload" data-i18n="reload">Muat Ulang</button>
+      <button class="btn ghost" id="slotExternal" data-i18n="openBrowser">Buka di Browser</button>
+    </div>
+  </div>
+  <div id="slotBody"></div>
+  <p class="slot-note" data-i18n="slotNote">Login, pengaturan, konektor, dan kode redeem Muse ada di dalam akun ini, persis seperti Muse asli. MuseSquad tidak menyimpan password.</p>
+</div>
+
+<div id="modalWrap" hidden><div id="modal"></div></div>
+<div id="toastWrap"></div>
+<script src="app.js"></script>
+</body>
+</html>
