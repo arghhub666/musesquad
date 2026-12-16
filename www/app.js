@@ -105,7 +105,7 @@ function renderRight(){
 }
 
 /* ---------- views ---------- */
-function render(){document.body.dataset.view=view;renderChrome();({welcome:viewWelcome,home:viewHome,slot:viewSlots,room:viewRooms,monitor:viewMonitor,settings:viewSettings,notif:viewNotif}[view]||viewHome)();window.scrollTo(0,0)}
+function render(){document.body.dataset.view=view;renderChrome();({welcome:viewWelcome,home:viewHome,slot:viewSlots,room:viewRooms,monitor:viewMonitor,settings:viewSettings,notif:viewNotif}[view]||viewHome)();const _v=document.querySelector("#view");if(_v)_v.scrollTop=0}
 function head(title,sub,actions=""){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div><div class="spacer"></div>${actions}</div>`}
 function viewWelcome(){
   $("#view").innerHTML=`
