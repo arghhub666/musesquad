@@ -17,8 +17,8 @@ plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
 const ORBS=[["#6c5ce7","#00c2c2"],["#ff7ab6","#ffb35c"],["#22c55e","#0ea5e9"],["#f59e0b","#ef4444"],["#8b5cf6","#ec4899"],["#06b6d4","#6366f1"],["#f97316","#facc15"],["#10b981","#84cc16"]];
 
 const I18N={
-id:{support:"Bantuan & Masukan",tagline:"Multi Akun Muse",todayUse:"Pemakaian Hari Ini",searchPh:"Cari akun, ruang, atau agent...",owner:"Pemilik",back:"Kembali",reload:"Muat Ulang",openBrowser:"Buka di Browser",slotNote:"Login, pengaturan, konektor, dan kode redeem Muse ada di dalam akun ini, persis seperti Muse asli. MuseSquad tidak menyimpan password.",home:"Beranda",slot:"Slot",room:"Ruang Tim",monitor:"Monitor",settings:"Pengaturan"},
-en:{support:"Help & Feedback",tagline:"Multi Muse Accounts",todayUse:"Today's Usage",searchPh:"Search accounts, rooms, or agents...",owner:"Owner",back:"Back",reload:"Reload",openBrowser:"Open in Browser",slotNote:"Sign-in, settings, connectors, and Muse redeem codes live inside this account, exactly like the real Muse. MuseSquad never stores passwords.",home:"Home",slot:"Slots",room:"Team Room",monitor:"Monitor",settings:"Settings"}};
+id:{support:"Bantuan & Masukan",tagline:"Multi Akun Muse",todayUse:"Pemakaian Hari Ini",searchPh:"Cari akun atau ruang…",owner:"Pemilik",back:"Kembali",reload:"Muat Ulang",openBrowser:"Buka di Browser",slotNote:"Login, pengaturan, konektor, dan kode redeem Muse ada di dalam akun ini, persis seperti Muse asli. MuseSquad tidak menyimpan password.",home:"Beranda",slot:"Slot",room:"Ruang Tim",monitor:"Monitor",settings:"Pengaturan"},
+en:{support:"Help & Feedback",tagline:"Multi Muse Accounts",todayUse:"Today's Usage",searchPh:"Search accounts or rooms…",owner:"Owner",back:"Back",reload:"Reload",openBrowser:"Open in Browser",slotNote:"Sign-in, settings, connectors, and Muse redeem codes live inside this account, exactly like the real Muse. MuseSquad never stores passwords.",home:"Home",slot:"Slots",room:"Team Room",monitor:"Monitor",settings:"Settings"}};
 const LANGS={id:"Bahasa Indonesia",en:"English",ms:"Bahasa Melayu",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",it:"Italiano",nl:"Nederlands",hi:"हिन्दी",ar:"العربية",ja:"日本語",ko:"한국어",zh:"中文",ru:"Русский",tr:"Türkçe",vi:"Tiếng Việt",th:"ไทย",fil:"Filipino",bn:"বাংলা"};
 Object.assign(I18N,{
 ms:{support:"Bantuan & Maklum Balas",tagline:"Multi Akaun Muse",home:"Laman Utama",slot:"Slot",room:"Bilik Pasukan",monitor:"Monitor",settings:"Tetapan",owner:"Pemilik",back:"Kembali",reload:"Muat Semula",openBrowser:"Buka dalam Pelayar"},
@@ -39,7 +39,7 @@ vi:{support:"Trợ giúp & Phản hồi",tagline:"Nhiều tài khoản Muse",hom
 th:{support:"ความช่วยเหลือและข้อเสนอแนะ",tagline:"หลายบัญชี Muse",home:"หน้าแรก",slot:"บัญชี",room:"ห้องทีม",monitor:"มอนิเตอร์",settings:"การตั้งค่า",owner:"เจ้าของ",back:"กลับ",reload:"โหลดใหม่",openBrowser:"เปิดในเบราว์เซอร์"},
 fil:{support:"Tulong at Feedback",tagline:"Maraming Muse account",home:"Home",slot:"Mga Account",room:"Team Room",monitor:"Monitor",settings:"Settings",owner:"May-ari",back:"Bumalik",reload:"I-reload",openBrowser:"Buksan sa browser"},
 bn:{support:"সহায়তা ও মতামত",tagline:"একাধিক Muse অ্যাকাউন্ট",home:"হোম",slot:"অ্যাকাউন্ট",room:"টিম রুম",monitor:"মনিটর",settings:"সেটিংস",owner:"মালিক",back:"ফিরুন",reload:"রিলোড",openBrowser:"ব্রাউজারে খুলুন"}});
-const t=k=>(I18N[state.settings.lang]||I18N.id)[k]||k;
+const t=k=>(I18N[state.settings.lang]||{})[k]||I18N.id[k]||k;
 
 function emptyState(settings){
   return {settings:settings||{theme:"light",lang:"id",notif:{done:true,approval:true,token:true,session:true,message:true}},
@@ -66,7 +66,7 @@ const orb=(s,size=44)=>s.avatarPhoto
   ?`<div class="orb photo ${s.working?"working":""}" style="width:${size}px;height:${size}px"><img src="${s.avatarPhoto}" alt="Avatar ${esc(s.agentName||s.name||"")}"><span class="dot ${s.status==="login"?"wait":s.status==="off"?"off":""}"></span></div>`
   :`<div class="orb ${s.working?"working":""}" style="width:${size}px;height:${size}px;background:${orbBg(s)}"><span class="dot ${s.status==="login"?"wait":s.status==="off"?"off":""}"></span></div>`;
 const pct=s=>s.tokenTotal?Math.max(0,Math.min(100,Math.round(s.tokenLeft/s.tokenTotal*100))):0;
-const tokenBar=s=>`<div class="token-row"><span>Sisa Token${s.tokenManual?' <span title="Diperbarui manual">✎</span>':""}</span><span><b>${fmt(s.tokenLeft)}</b> / ${fmt(s.tokenTotal)}</span></div><div class="bar ${pct(s)<25?"low":""}"><i style="width:${pct(s)}%"></i></div>`;
+const tokenBar=s=>`<div class="token-row"><span>Sisa Token</span><span><b>${fmt(s.tokenLeft)}</b> / ${fmt(s.tokenTotal)}</span></div><div class="bar ${pct(s)<25?"low":""}"><i style="width:${pct(s)}%"></i></div>`;
 const statusPill=s=>s.status==="active"?`<span class="pill">● Aktif</span>`:s.status==="login"?`<span class="pill warn">Perlu Login</span>`:`<span class="pill off">Tidak Aktif</span>`;
 function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;$("#toastWrap").append(d);setTimeout(()=>d.remove(),3600)}
 function notify(kind,title,body){if(state.settings.notif[kind]===false)return;state.notifications.unshift({id:uid(),kind,title,body,time:nowT(),read:false});save();renderChrome();
@@ -100,7 +100,7 @@ function renderRight(){
   $("#rightPanel").innerHTML=`
    <h3>Ruang Tim</h3><p class="sub">${members.length} anggota • ${members.filter(s=>s.status==="active").length} online</p>
    ${members.map(s=>`<div class="member">${orb(s,36)}<div><strong>${esc(s.agentName)} ${room.leaderId===s.id?`<span class="crown">${ICO.crown} Ketua Tim</span>`:""}</strong><small>${esc(s.role)} • ${s.working?"Sedang bekerja":"Online"}</small></div></div>`).join("")||'<p class="sub">Belum ada anggota.</p>'}
-   <div class="section"><h3>Sisa Token per Akun</h3><p class="sub">Diperbarui manual dari halaman akun Muse.</p>
+   <div class="section"><h3>Sisa Token per Akun</h3><p class="sub">Pantau sisa token tiap akun Muse.</p>
    ${state.slots.map(s=>`<div style="margin:12px 0"><div class="token-row"><span><b>${esc(s.name)}</b></span><span>${pct(s)}%</span></div>${tokenBar(s)}</div>`).join("")||'<p class="sub">Belum ada akun.</p>'}</div>`;
 }
 
@@ -124,11 +124,11 @@ function viewWelcome(){
     <div class="card welcome-form">
       <h2>Tambah Akun Muse Pertama</h2>
       <p class="sub">Beri nama slot dan agent-nya. Setelah slot dibuat, buka slotnya untuk login akun Muse di dalamnya.</p>
-      ${field("Nama slot",'<input id="fName" placeholder="mis. Muse Utama">')}
-      ${field("Nama agent",'<input id="fAgent" placeholder="mis. Go Blox">')}
-      ${field("Jabatan",'<input id="fRole" placeholder="mis. Manager">')}
+      ${field("Nama slot",'<input id="fName" placeholder="Nama untuk slot akun ini">')}
+      ${field("Nama agent",'<input id="fAgent" placeholder="Nama agent untuk akun ini">')}
+      ${field("Jabatan",'<input id="fRole" placeholder="Jabatan agent">')}
       <div id="avatarPicker">${avatarPickerHtml()}</div>
- ${field("Email akun (opsional, hanya label)",'<input id="fEmail" placeholder="nama@email.com">')}
+ ${field("Email akun (opsional, hanya label)",'<input id="fEmail" placeholder="Alamat email akun">')}
       <button class="btn primary welcome-cta" onclick="saveSlot()">Buat Slot Pertama</button>
       <button class="btn ghost welcome-cta" onclick="go('home')">Lihat Beranda Dulu</button>
     </div>
@@ -142,7 +142,7 @@ function viewHome(){
   $("#view").innerHTML=head("Beranda","Kelola semua akun Muse kamu.",`<button class="btn primary" onclick="addSlot()">+ Tambah Akun</button>`)+`
   <div class="grid c4">
     <div class="card stat"><small>Akun Aktif</small><strong>${active.length} <span style="font-size:14px;color:var(--muted)">/ ${state.slots.length}</span></strong><small>${active.length?"● Semua terhubung":"Belum ada akun"}</small></div>
-    <div class="card stat"><small>Total Sisa Token</small><strong>${fmt(left)}</strong><div class="bar"><i style="width:${total?left/total*100:0}%"></i></div><small style="margin-top:6px">${total?Math.round(left/total*100)+"% tersisa • diperbarui manual":"Belum ada data token"}</small></div>
+    <div class="card stat"><small>Total Sisa Token</small><strong>${fmt(left)}</strong><div class="bar"><i style="width:${total?left/total*100:0}%"></i></div><small style="margin-top:6px">${total?Math.round(left/total*100)+"% tersisa":"Belum ada data token"}</small></div>
     <div class="card stat"><small>Agent Bekerja</small><strong>${working.length} agent</strong><small>${state.slots.length?"dari "+state.slots.length+" agent":"Tambahkan akun untuk memulai"}</small></div>
     <div class="card stat"><small>Spaces</small><strong>${state.spaces.length} Space</strong><small>${state.spaces.length?"dari "+new Set(state.spaces.map(x=>x.slotId)).size+" akun":"Belum ada Space tercatat"}</small></div>
   </div>
@@ -187,8 +187,7 @@ function chatHtml(room){
    <div class="chat-head"><span class="room-ico" style="background:${room.color}">${esc(room.name[0])}</span>
      <div><strong>${esc(room.name)}</strong><div class="sub">${room.members.length} anggota • ${room.members.map(id=>slotById(id)?.agentName).filter(Boolean).join(", ")}</div></div>
      <div class="spacer"></div>
-     <button class="icon-btn" title="Panggilan suara agent" onclick="voiceCall()">${ICO.phone}</button>
-     <button class="btn ghost small" onclick="chooseLeader('${room.id}')">${ICO.crown} Pilih Ketua</button>
+     <button class="btn ghost small" onclick="chooseLeader('${room.id}')">${ICO.crown} Ketua</button>
      <button class="btn ghost small" onclick="roomMembers('${room.id}')">Anggota</button></div>
    <div id="chatBody">${room.messages.length||room.tasks.length?room.messages.map(m=>msgHtml(room,m)).join("")+`
      ${room.tasks.length?taskHtml(room):""}`:`
@@ -236,14 +235,13 @@ function viewMonitor(){
   <div class="grid c4">
     <div class="card stat"><small>Akun Aktif</small><strong>${state.slots.filter(s=>s.status==="active").length} / ${state.slots.length}</strong><small>slot terhubung</small></div>
     <div class="card stat"><small>Agent Bekerja</small><strong>${state.slots.filter(s=>s.working).length}</strong><small>sedang menjalankan tugas</small></div>
-    <div class="card stat"><small>Total Sisa Token</small><strong>${fmt(state.slots.reduce((a,s)=>a+s.tokenLeft,0))}</strong><small>diperbarui manual</small></div>
+    <div class="card stat"><small>Total Sisa Token</small><strong>${fmt(state.slots.reduce((a,s)=>a+s.tokenLeft,0))}</strong><small>dari semua akun</small></div>
     <div class="card stat"><small>Ruang Tim</small><strong>${state.rooms.length} ruang</strong><small>${state.rooms.reduce((a,r)=>a+r.tasks.filter(x=>!x.done).length,0)} tugas terbuka</small></div>
   </div>
   <div class="section card"><h3>Grafik Aktivitas 7 Hari</h3><p class="sub">${state.slots.length?"Aktivitas tercatat di MuseSquad (pesan dan tugas ruang tim).":"Belum ada aktivitas. Grafik terisi setelah kamu menambah akun dan mulai bekerja di Ruang Tim."}</p>
     <div class="chart">${state.activity.map((v,i)=>`<div class="col"><i style="height:${Math.max(4,v/max*100)}%"></i><small>${days[i]}</small></div>`).join("")}</div></div>
   <div class="section"><div class="section-head"><h2>Sisa Token per Akun</h2></div>
-    ${state.slots.length?`<div class="card">${state.slots.map(s=>`<div class="agent-row">${orb(s,42)}<div class="grow"><strong>${esc(s.name)}</strong><small>${esc(s.agentName)} • ${esc(s.role)}</small>${tokenBar(s)}</div><span class="pill ${pct(s)<25?"warn":""}">${pct(s)}%</span><button class="btn small ghost" onclick="editToken('${s.id}')">Perbarui</button></div>`).join("")}</div>`:emptyBox("Belum ada akun untuk dipantau","Tambahkan slot akun Muse, lalu perbarui angka tokennya dari halaman akunmu.",`<button class="btn primary" onclick="addSlot()">+ Tambah Akun Muse</button>`)}</div>
-    ${state.slots.length?`<p class="sub" style="margin-top:10px;color:var(--muted)">Catatan jujur: MuseSquad belum bisa membaca sisa token otomatis dari akun Muse. Angka di sini kamu perbarui manual dari halaman akunmu, dan ditandai ✎.</p>`:""}</div>`;
+    ${state.slots.length?`<div class="card">${state.slots.map(s=>`<div class="agent-row">${orb(s,42)}<div class="grow"><strong>${esc(s.name)}</strong><small>${esc(s.agentName)} • ${esc(s.role)}</small>${tokenBar(s)}</div><span class="pill ${pct(s)<25?"warn":""}">${pct(s)}%</span><button class="btn small ghost" onclick="editToken('${s.id}')">Perbarui</button></div>`).join("")}</div>`:emptyBox("Belum ada akun untuk dipantau","Tambahkan slot akun Muse, lalu perbarui angka tokennya dari halaman akunmu.",`<button class="btn primary" onclick="addSlot()">+ Tambah Akun Muse</button>`)}</div></div>`;
 }
 function viewSettings(){
   const st=state.settings;
@@ -318,47 +316,48 @@ window.uploadAvatar=input=>{
   img.src=url;
 };
 window.addSlot=()=>{avatarPick={orb:state.slots.length%8,style:"orb",photo:null};modal(`<h3>Tambah Akun Muse</h3>
- ${field("Nama slot",'<input id="fName" placeholder="mis. Muse Utama">')}
- ${field("Nama agent",'<input id="fAgent" placeholder="mis. Felix">')}
- ${field("Jabatan",'<input id="fRole" placeholder="mis. Produser Video">')}
+ ${field("Nama slot",'<input id="fName" placeholder="Nama untuk slot akun ini">')}
+ ${field("Nama agent",'<input id="fAgent" placeholder="Nama agent untuk akun ini">')}
+ ${field("Jabatan",'<input id="fRole" placeholder="Jabatan agent">')}
  <div id="avatarPicker">${avatarPickerHtml()}</div>
- ${field("Email akun (opsional, hanya label)",'<input id="fEmail" placeholder="nama@email.com">')}
+ ${field("Email akun (opsional, hanya label)",'<input id="fEmail" placeholder="Alamat email akun">')}
  <p class="sub" style="color:var(--muted)">Setelah dibuat, buka slotnya dan login akun Muse di dalamnya. Password tidak disimpan MuseSquad.</p>
  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveSlot()">Buat Slot</button></div>`)};
 window.saveSlot=()=>{const name=$("#fName").value.trim()||"Akun Muse "+(state.slots.length+1);
   const s={id:uid(),name,email:$("#fEmail").value.trim(),role:$("#fRole").value.trim()||"Agent",orb:avatarPick.orb,avatarStyle:avatarPick.style,avatarPhoto:avatarPick.photo,status:"login",tokenLeft:0,tokenTotal:0,tokenManual:true,lastOpened:Date.now(),agentName:$("#fAgent").value.trim()||name,task:"Baru ditambahkan",working:false};
   state.slots.push(s);state.rooms[0]?.members.push(s.id);save();closeModal();view="slot";render();toast("Slot "+name+" dibuat. Buka untuk login akun Muse.")};
 window.editSlot=id=>{const s=slotById(id);avatarPick={orb:s.orb||0,style:s.avatarStyle||"orb",photo:s.avatarPhoto||null};modal(`<h3>Ubah Slot</h3>
- ${field("Nama slot",`<input id="fName" value="${esc(s.name)}">`)}${field("Nama agent",`<input id="fAgent" value="${esc(s.agentName)}">`)}
- ${field("Jabatan",`<input id="fRole" value="${esc(s.role)}">`)}
+ ${field("Nama slot",`<input id="fName" placeholder="Nama untuk slot akun ini" value="${esc(s.name)}">`)}${field("Nama agent",`<input id="fAgent" placeholder="Nama agent untuk akun ini" value="${esc(s.agentName)}">`)}
+ ${field("Jabatan",`<input id="fRole" placeholder="Jabatan agent" value="${esc(s.role)}">`)}
  <div id="avatarPicker">${avatarPickerHtml()}</div>
  ${field("Status",`<select id="fStatus"><option value="active" ${s.status==="active"?"selected":""}>Aktif</option><option value="login" ${s.status==="login"?"selected":""}>Perlu Login</option><option value="off" ${s.status==="off"?"selected":""}>Tidak Aktif</option></select>`)}
  <div class="modal-actions"><button class="btn danger" onclick="deleteSlot('${id}')">Hapus Slot</button><span style="flex:1"></span><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveEditSlot('${id}')">Simpan</button></div>`)};
 window.saveEditSlot=id=>{const s=slotById(id);s.name=$("#fName").value.trim()||s.name;s.agentName=$("#fAgent").value.trim()||s.agentName;s.role=$("#fRole").value.trim()||s.role;s.status=$("#fStatus").value;s.orb=avatarPick.orb;s.avatarStyle=avatarPick.style;s.avatarPhoto=avatarPick.photo;save();closeModal();render();toast("Slot dan avatar "+s.agentName+" tersimpan.")};
 window.deleteSlot=id=>{state.slots=state.slots.filter(s=>s.id!==id);state.rooms.forEach(r=>r.members=r.members.filter(m=>m!==id));state.spaces=state.spaces.filter(x=>x.slotId!==id);save();closeModal();render();toast("Slot dihapus dari MuseSquad. Akun Muse-nya sendiri tidak terpengaruh.")};
 window.editToken=id=>{const s=slotById(id);modal(`<h3>Sisa Token — ${esc(s.name)}</h3>
- <p class="sub" style="color:var(--muted);margin-bottom:12px">Lihat angka aslinya di halaman akun Muse-mu, lalu masukkan di sini. MuseSquad menandainya sebagai data manual (✎).</p>
- ${field("Sisa token",`<input id="fLeft" type="number" min="0" value="${s.tokenLeft}">`)}
- ${field("Total token",`<input id="fTotal" type="number" min="0" value="${s.tokenTotal}">`)}
+ <p class="sub" style="color:var(--muted);margin-bottom:12px">Masukkan angka token terbaru dari halaman akun Muse-mu agar Monitor selalu akurat.</p>
+ ${field("Sisa token",`<input id="fLeft" type="number" inputmode="numeric" placeholder="Jumlah sisa token" min="0" value="${s.tokenLeft}">`)}
+ ${field("Total token",`<input id="fTotal" type="number" inputmode="numeric" placeholder="Jumlah total token" min="0" value="${s.tokenTotal}">`)}
  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveToken('${id}')">Simpan</button></div>`)};
 window.saveToken=id=>{const s=slotById(id);s.tokenLeft=+$("#fLeft").value||0;s.tokenTotal=+$("#fTotal").value||0;s.tokenManual=true;save();closeModal();render();
   if(pct(s)<25&&s.tokenTotal)notify("token","Token menipis",s.name+" tersisa "+fmt(s.tokenLeft)+" token.")};
 window.addSpace=()=>{if(!state.slots.length)return toast("Tambahkan slot akun dulu.");
-  modal(`<h3>Catat Space</h3>${field("Nama Space",'<input id="fName" placeholder="mis. ARGH CREW">')}
+  modal(`<h3>Catat Space</h3>${field("Nama Space",'<input id="fName" placeholder="Nama Space">')}
   ${field("Milik akun",`<select id="fSlot">${state.slots.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select>`)}
   <p class="sub" style="color:var(--muted)">Space aslinya hidup di dalam akun Muse pemiliknya; MuseSquad mencatat dan membukakan slotnya.</p>
   <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveSpace()">Simpan</button></div>`)};
 window.saveSpace=()=>{state.spaces.push({id:uid(),name:$("#fName").value.trim()||"Space Baru",slotId:$("#fSlot").value});save();closeModal();render()};
-window.addRoom=()=>modal(`<h3>Buat Ruang Tim</h3>${field("Nama ruang",'<input id="fName" placeholder="mis. Ruang Video">')}
- ${field("Keterangan",'<input id="fDesc" placeholder="mis. Proyek video fakta Islam">')}
- ${field("Anggota agent",`<div class="checks">${state.slots.map(s=>`<label><input type="checkbox" class="fMember" value="${s.id}" checked> ${esc(s.agentName)} — ${esc(s.role)}</label>`).join("")||"Belum ada slot akun."}</div>`)}
+const memberChecks=selected=>state.slots.length?`<div class="checks">${state.slots.map(s=>`<label class="member-check">${orb(s,38)}<span class="grow"><strong>${esc(s.agentName)}</strong><small>${esc(s.role)} • ${esc(s.name)}</small></span><input type="checkbox" class="fMember" value="${s.id}" ${selected.includes(s.id)?"checked":""} aria-label="Pilih ${esc(s.agentName)}"></label>`).join("")}</div>`:'<p class="checks-empty">Belum ada slot akun. Tambahkan akun Muse terlebih dahulu.</p>';
+window.addRoom=()=>modal(`<h3>Buat Ruang Tim</h3>${field("Nama ruang",'<input id="fName" placeholder="Nama ruang tim">')}
+ ${field("Keterangan",'<input id="fDesc" placeholder="Keterangan ruang (opsional)">')}
+ ${field("Anggota agent",memberChecks(state.slots.map(s=>s.id)))}
  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveRoom()">Buat Ruang</button></div>`);
 window.saveRoom=()=>{const members=$$(".fMember").filter(c=>c.checked).map(c=>c.value);
   const r={id:uid(),name:$("#fName").value.trim()||"Ruang Baru",desc:$("#fDesc").value.trim(),color:ORBS[state.rooms.length%8][0],members,leaderId:null,
    messages:[{id:uid(),type:"sys",text:"Ruang dibuat. Diskusikan siapa ketua timnya, lalu kamu yang memutuskan."}],tasks:[]};
   state.rooms.push(r);activeRoomId=r.id;save();closeModal();view="room";render()};
 window.roomMembers=id=>{const r=roomById(id);modal(`<h3>Anggota ${esc(r.name)}</h3>
- ${field("Pilih agent",`<div class="checks">${state.slots.map(s=>`<label><input type="checkbox" class="fMember" value="${s.id}" ${r.members.includes(s.id)?"checked":""}> ${esc(s.agentName)} — ${esc(s.role)}</label>`).join("")}</div>`)}
+ ${field("Pilih agent",memberChecks(r.members))}
  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveMembers('${id}')">Simpan</button></div>`)};
 window.saveMembers=id=>{roomById(id).members=$$(".fMember").filter(c=>c.checked).map(c=>c.value);save();closeModal();render()};
 window.chooseLeader=id=>{const r=roomById(id);
@@ -373,13 +372,12 @@ window.setLeader=(roomId,slotId)=>{const r=roomById(roomId);r.leaderId=slotId;
   const s=slotById(slotId);r.messages.push({id:uid(),type:"sys",text:s.agentName+" ditetapkan sebagai Ketua Tim "+r.name+"."});
   r.messages.push({id:uid(),slotId,text:"Terima kasih atas kepercayaannya. Saya akan koordinasikan tugas tim dan pantau progresnya.",time:nowT()});
   save();closeModal();render();notify("done","Ketua tim terpilih",s.agentName+" menjadi ketua "+r.name+".")};
-window.addTask=id=>{const r=roomById(id);modal(`<h3>Tambah Tugas</h3>${field("Tugas",'<input id="fTask" placeholder="mis. Buat video episode berikutnya">')}
+window.addTask=id=>{const r=roomById(id);modal(`<h3>Tambah Tugas</h3>${field("Tugas",'<input id="fTask" placeholder="Judul tugas">')}
  ${field("Untuk agent",`<select id="fAssignee">${r.members.map(m=>`<option value="${m}">${esc(slotById(m)?.agentName||"")}</option>`).join("")}</select>`)}
  <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveTask('${id}')">Tambah</button></div>`)};
 window.saveTask=id=>{roomById(id).tasks.push({id:uid(),text:$("#fTask").value.trim()||"Tugas baru",done:false,assignee:$("#fAssignee").value});save();closeModal();render()};
 window.toggleTask=(roomId,taskId)=>{const x=roomById(roomId).tasks.find(y=>y.id===taskId);x.done=!x.done;save();render();
   if(x.done)notify("done","Tugas selesai",x.text)};
-window.voiceCall=()=>toast("Panggilan suara agent belum aktif di v1.0.0 — gunakan obrolan teks Ruang Tim dulu.");
 
 /* ---------- relay ---------- */
 async function relayToSlot(slot,text){
