@@ -62,7 +62,7 @@ Closing the window keeps MuseSquad in the system tray; quit from the tray menu.
 
 ### Android
 
-Download `MuseSquad-v1.0.0.apk` from the Releases page and install it directly (allow installation from your browser or file manager when Android asks).
+Download `MuseSquad-v1.0.0.apk` from the Releases page and install it directly (allow installation from your downloads or file manager when Android asks).
 
 The Android project also lives in [`android/`](android/) — a native WebView shell where the MuseSquad interface runs locally and each account slot opens muse.ai in its own WebView profile so sessions never mix. Build it with Android Studio, or from the command line:
 
@@ -73,15 +73,6 @@ gradle assembleRelease
 
 A GitHub Actions workflow (`.github/workflows/build-android-apk.yml`) builds the APK automatically on pushes to `main` and attaches it to published releases.
 
-### Browser
-
-The `www/` folder is the complete web version. Serve it with any static host, or locally:
-
-```bash
-npm run web
-```
-
-In a browser, each account opens muse.ai in its own tab so sessions stay separate. The in-slot experience is part of the Windows and Android apps.
 
 ## First steps
 
@@ -93,11 +84,11 @@ In a browser, each account opens muse.ai in its own tab so sessions stay separat
 
 ## Roadmap
 
-MuseSquad is under active development. The roadmap focuses on a richer Team Room experience, deeper monitor insights, and continued polish across Windows, Android, and the browser — shaped by feedback from the community.
+MuseSquad is under active development. The roadmap focuses on a richer Team Room experience, deeper monitor insights, and continued polish across Windows and Android — shaped by feedback from the community.
 
 ## Development
 
-One shared web interface (`www/`) powers all three platforms: Electron for Windows (`electron/`), a native WebView shell for Android (`android/`), and any static host for the browser.
+One shared interface (`www/`) powers both platforms: Electron for Windows (`electron/`) and a native WebView shell for Android (`android/`).
 
 ```bash
 npm install
