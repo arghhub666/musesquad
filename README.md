@@ -23,7 +23,7 @@ There is no separate MuseSquad account to create — you sign in to your own acc
 
 ## Screenshots
 
-> The screenshots below show the v1 interface. v2.0.0 keeps this design and adds multi-service slots, the Tasks workspace, a dashboard, and more — see the [changelog](CHANGELOG.md).
+The screenshots below show the v2.0.0 interface — multi-service slots, the Tasks workspace, the dashboard, and more. See the [changelog](CHANGELOG.md) for what changed per version.
 
 MuseSquad opens with a short loading screen carrying the MuseSquad logo, in your chosen light or dark theme.
 
@@ -38,10 +38,12 @@ MuseSquad starts clean and empty. The first screen asks for your first Muse acco
 | ![First run](docs/screenshots/windows-welcome.png) | ![Home](docs/screenshots/windows-home.png) |
 | **Account slots (empty)** | **Team Room (empty)** |
 | ![Slots](docs/screenshots/windows-slot.png) | ![Team Room](docs/screenshots/windows-team-room.png) |
-| **Monitor (empty)** | **Settings (light)** |
-| ![Monitor](docs/screenshots/windows-monitor.png) | ![Settings light](docs/screenshots/windows-settings-light.png) |
-| **Settings (dark)** | **Home (dark, empty)** |
-| ![Settings dark](docs/screenshots/windows-settings-dark.png) | ![Home dark](docs/screenshots/windows-home-dark.png) |
+| **Tasks workspace** | **Monitor (empty)** |
+| ![Tasks](docs/screenshots/windows-tasks.png) | ![Monitor](docs/screenshots/windows-monitor.png) |
+| **Settings (light)** | **Settings (dark)** |
+| ![Settings light](docs/screenshots/windows-settings-light.png) | ![Settings dark](docs/screenshots/windows-settings-dark.png) |
+| **Home (dark, empty)** | **Add account** |
+| ![Home dark](docs/screenshots/windows-home-dark.png) | ![Add account](docs/screenshots/windows-avatar.png) |
 
 On Android the same screens use a bottom tab bar: Home, Slots, Team Room, Tasks, Monitor.
 
@@ -76,11 +78,13 @@ Download one of the packages from the Releases page:
 - `MuseSquad-Setup-v2.0.0.exe` — installer. Choose the drive and folder during setup; shortcuts and an uninstaller are included. Windows versions older than 10 are refused with a clear message.
 - `MuseSquad-Portable-v2.0.0.exe` — no installation, run it directly, including from a USB drive.
 
+
 Closing the window keeps MuseSquad in the system tray; quit from the tray menu.
 
 ### Android
 
 Download `MuseSquad-v2.0.0.apk` from the [Releases page](https://github.com/arghhub666/musesquad/releases) and install it directly (allow installation from your downloads or file manager when Android asks). The Android app runs the same MuseSquad interface locally, with each account slot in its own WebView profile so sessions never mix.
+
 
 ## First steps
 
