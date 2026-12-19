@@ -2,6 +2,13 @@
 
 <p align="center"><img src="www/icon.png" alt="MuseSquad logo" width="128" height="128"></p>
 
+<p align="center">
+  <a href="https://github.com/arghhub666/musesquad/actions/workflows/ci.yml"><img src="https://github.com/arghhub666/musesquad/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/arghhub666/musesquad/releases"><img src="https://img.shields.io/github/v/release/arghhub666/musesquad" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Android-lightgrey.svg" alt="Platform: Windows and Android">
+</p>
+
 Manage several AI accounts from one place — **Muse, Claude, Gemini, Antigravity, and Flow**. MuseSquad gives every account its own slot with its own signed-in session opening that service's official website inside the app, a team room where the agents from those accounts can discuss work and receive tasks, and a monitor that shows how much token balance each account has left.
 
 > **Development status:** MuseSquad is under active development. **v2.0.0** adds multi-service slots (Muse, Claude, Gemini, Antigravity, Flow), broadcast and relay tasks, scheduled tasks and templates, a dashboard with token history, history search, a PIN lock, per-account theme, language and proxy settings, and backup export/import. Features, design, and details may continue to evolve in upcoming releases. Feedback is very welcome via [Help & Feedback](#help--feedback).
@@ -15,6 +22,8 @@ There is no separate MuseSquad account to create — you sign in to your own acc
 ![MuseSquad first run on Windows](docs/screenshots/windows-welcome.png)
 
 ## Screenshots
+
+> The screenshots below show the v1 interface. v2.0.0 keeps this design and adds multi-service slots, the Tasks workspace, a dashboard, and more — see the [changelog](CHANGELOG.md).
 
 MuseSquad opens with a short loading screen carrying the MuseSquad logo, in your chosen light or dark theme.
 
@@ -67,22 +76,11 @@ Download one of the packages from the Releases page:
 - `MuseSquad-Setup-v2.0.0.exe` — installer. Choose the drive and folder during setup; shortcuts and an uninstaller are included. Windows versions older than 10 are refused with a clear message.
 - `MuseSquad-Portable-v2.0.0.exe` — no installation, run it directly, including from a USB drive.
 
-
 Closing the window keeps MuseSquad in the system tray; quit from the tray menu.
 
 ### Android
 
-Download `MuseSquad-v2.0.0.apk` from the Releases page and install it directly (allow installation from your downloads or file manager when Android asks).
-
-The Android project also lives in [`android/`](android/) — a native WebView shell where the MuseSquad interface runs locally and each account slot opens muse.ai in its own WebView profile so sessions never mix. Build it with Android Studio, or from the command line:
-
-```bash
-cd android
-gradle assembleRelease
-```
-
-A GitHub Actions workflow (`.github/workflows/build-android-apk.yml`) builds the APK automatically on pushes to `main` and attaches it to published releases.
-
+Download `MuseSquad-v2.0.0.apk` from the [Releases page](https://github.com/arghhub666/musesquad/releases) and install it directly (allow installation from your downloads or file manager when Android asks). The Android app runs the same MuseSquad interface locally, with each account slot in its own WebView profile so sessions never mix.
 
 ## First steps
 
@@ -98,14 +96,17 @@ MuseSquad is under active development. The roadmap focuses on a richer Team Room
 
 ## Development
 
-One shared interface (`www/`) powers both platforms: Electron for Windows (`electron/`) and a native WebView shell for Android (`android/`).
+One shared interface (`www/`) powers both platforms, with Electron for Windows (`electron/`). The Android app is distributed as an APK on the [Releases page](https://github.com/arghhub666/musesquad/releases).
 
 ```bash
 npm install
-npm start            # run the Windows app in development
-npm run build:win    # build installer, portable, and zip into dist/
-npm run screenshots  # regenerate the screenshots in docs/screenshots/
+npm start              # run the Windows app in development
+npm run build:win      # build installer, portable, and zip into dist/
+npm run screenshots    # regenerate the screenshots in docs/screenshots/
+node scripts/check.js  # run the repository checks (same as CI)
 ```
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Changes per version are listed in [CHANGELOG.md](CHANGELOG.md), and security reports are covered in [SECURITY.md](SECURITY.md).
 
 ## Help & Feedback
 
@@ -113,4 +114,4 @@ Questions, ideas, and feedback are welcome on GitHub: [github.com/arghhub666/mus
 
 ## License
 
-MIT. © ARGH. MuseSquad is an independent tool and is not affiliated with Anthropic or the Muse service. Your Muse accounts remain yours; MuseSquad only keeps their sessions apart on your own device.
+[MIT](LICENSE). © ARGH. MuseSquad is an independent tool and is not affiliated with Anthropic or the Muse service. Your Muse accounts remain yours; MuseSquad only keeps their sessions apart on your own device.
