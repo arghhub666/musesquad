@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: MuseSquad releases
+    url: https://github.com/arghhub666/musesquad/releases
+    about: Download the latest Windows and Android builds.
+  - name: Changelog
+    url: https://github.com/arghhub666/musesquad/blob/main/CHANGELOG.md
+    about: See what changed in each version.
