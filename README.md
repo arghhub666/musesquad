@@ -119,3 +119,8 @@ Questions, ideas, and feedback are welcome on GitHub: [github.com/arghhub666/mus
 ## License
 
 [MIT](LICENSE). © ARGH. MuseSquad is an independent tool and is not affiliated with Anthropic or the Muse service. Your Muse accounts remain yours; MuseSquad only keeps their sessions apart on your own device.
+
+## More tools
+
+Templates and developer tools are available on Gumroad: https://arghngrh.gumroad.com — affiliates earn 30% commission: https://arghngrh.gumroad.com/affiliates
+
