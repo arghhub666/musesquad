@@ -15,6 +15,8 @@ Manage several AI accounts from one place — **Muse, Claude, Gemini, Antigravit
 
 There is no separate MuseSquad account to create — you sign in to your own accounts inside their slots, and your passwords are never stored by the app.
 
+![MuseSquad demo](docs/screenshots/demo.gif)
+
 [![Agensi Skill](https://img.shields.io/badge/Agensi-MuseSquad_Skill-7c3aed?style=for-the-badge)](https://agensi.io/skills/musesquad-multi-agent-setup-task-planner) [![Free Quick Start](https://img.shields.io/badge/Agensi-Free_Quick_Start-059669?style=for-the-badge)](https://agensi.io/skills/musesquad-quick-start)
 
 **Agent skills for MuseSquad:** [MuseSquad Quick Start](https://agensi.io/skills/musesquad-quick-start) (free) gets your first slots running in minutes. [MuseSquad Multi-Agent Setup & Task Planner](https://agensi.io/skills/musesquad-multi-agent-setup-task-planner) adds full slot planning, splitting one big job across agents, reusable templates, and sign-in troubleshooting.
